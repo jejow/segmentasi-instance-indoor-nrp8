@@ -248,6 +248,26 @@ Mask R-CNN memimpin tiga baseline pada kedua domain. Pelatihan hanya tiga kelas 
 
 Demo memakai foto baru yang diambil saat sesi. Skrip menerima ambang confidence sebagai argumen. Mengubah ambang dari 0,15 ke 0,30 mengurangi atau mempertahankan jumlah mask dari foto yang sama. Skor per kelas bisa ditunjukkan bersama jumlah mask acuannya. [Cara menjalankan demo](README.md#demo-satu-foto) · [Skor per kelas](bukti/hasil/ap-per-kelas.csv)
 
+### Inferensi pada foto kelas baru
+
+Mask R-CNN v2 seed 97 dijalankan di CPU dengan masukan 640 × 640. Pada foto yang sama, menaikkan ambang confidence dari 0,15 ke 0,30 menyaring enam dari 26 prediksi. Enam prediksi berlabel `person` dan tiga berlabel `chair` bertahan. Label `bed` masih muncul pada ambang 0,30 dan perlu diperiksa. Foto ini belum memiliki mask acuan dan tidak dihitung dalam AP. Foto dan overlay lengkap tersedia pada Lampiran C PDF lokal. [Grafik hasil pada PDF GitHub](laporan-segmentasi-indoor-nrp8.pdf#page=27)
+
+| Label prediksi | Confidence ≥ 0,15 | Confidence ≥ 0,30 |
+|---|---:|---:|
+| `bed` | 2 | 1 |
+| `box` | 1 | 1 |
+| `cabinet-merged` | 1 | 0 |
+| `ceiling-merged` | 2 | 1 |
+| `chair` | 3 | 3 |
+| `counter` | 1 | 1 |
+| `floor-other-merged` | 2 | 2 |
+| `light` | 1 | 0 |
+| `pan` | 1 | 0 |
+| `person` | 6 | 6 |
+| `table-merged` | 1 | 1 |
+| `wall-other-merged` | 5 | 4 |
+| **Total** | **26** | **20** |
+
 ### Referensi metode
 
 He, K., Gkioxari, G., Dollár, P., dan Girshick, R. 2017. Mask R-CNN. ICCV. [Artikel](https://arxiv.org/abs/1703.06870)
